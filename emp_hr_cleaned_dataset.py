@@ -1,0 +1,42 @@
+import pandas as pd
+df=pd.read_csv("employee_hr_raw_dataset.csv")
+print(df)
+print(df.head())
+print(df.tail())
+#to check shape(rowsXcolumns)
+print(df.shape)
+print(df.info())
+#to check duplicates
+print(df.duplicated)
+print(df.duplicated().sum())
+print(df.drop_duplicates)
+print(df.duplicated().sum())
+# to check null values
+print(df.isnull)
+print(df.isnull().sum())
+print(df.info())
+#to convert datatype
+df["Name"]=df["Name"].fillna(0).astype("string")
+print(df.info())
+df["Age"]=pd.to_numeric(df["Age"],errors="coerce")
+df["Age"]=df["Age"].fillna(0).astype("int64")
+print(df.info())
+df["Department"]=df["Department"].fillna(0).astype("string")
+print(df.info())
+print(df)
+df["Salary"]=pd.to_numeric(df["Salary"],errors="coerce")
+df["Salary"]=df["Salary"].fillna(0).astype("int64")
+df["City"]=df["City"].fillna(0).astype("string")
+print(df.info())
+df["Joining_Date"]=pd.to_datetime(df["Joining_Date"],errors="coerce")
+df["Joining_Date"]=df["Joining_Date"].fillna(pd.Timestamp.today())
+print(df.info())
+print(df.isnull().sum())
+#to remove whitespaces & captalize each word
+l=["Name","Department","City"]
+for i in l:
+    df[i]=df[i].str.strip()
+    df[i]=df[i].str.title()
+print(df)
+df.to_csv("employee_hr_cleaned_dataset.csv", index=False)
+print("Cleaned dataset exported successfully!")
